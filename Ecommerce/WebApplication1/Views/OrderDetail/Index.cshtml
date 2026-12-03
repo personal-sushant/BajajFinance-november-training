@@ -1,0 +1,42 @@
+@model IEnumerable<EO.Entities.OrderDetails>
+
+@{
+    ViewData["Title"] = "Order Details List";
+}
+
+<h2>Order Details List</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Order Item ID</th>
+            <th>Order ID</th>
+            <th>Product ID</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Discount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var detail in Model)
+            {
+                <tr>
+                    <td>@detail.OrderItemId</td>
+                    <td>@detail.OrderId</td>
+                    <td>@detail.ProductId</td>
+                    <td>@detail.Quantity</td>
+                    <td>@detail.UnitPrice.ToString("N2")</td>
+                    <td>@detail.Discount.ToString("N2")%</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No order details found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

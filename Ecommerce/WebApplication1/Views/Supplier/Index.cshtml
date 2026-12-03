@@ -1,0 +1,51 @@
+﻿@model IEnumerable<EO.Entities.Supplier>
+
+@{
+    ViewData["Title"] = "Supplier List";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Supplier Details</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Supplier ID</th>
+                <th>Supplier Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Address</th>
+                <th>City</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var supplier in Model)
+                {
+                    <tr>
+                        <td>@supplier.SupplierId</td>
+                        <td>@supplier.SupplierName</td>
+                        <td>@supplier.Email</td>
+                        <td>@supplier.PhoneNumber</td>
+                        <td>@supplier.Address</td>
+                        <td>@supplier.City</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No suppliers found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

@@ -1,0 +1,13 @@
+@model EO.Entities.Supplier
+
+@{ ViewData["Title"] = "Supplier Details"; }
+
+<h2>Supplier Details</h2>
+<dl class="row">
+    <dt class="col-sm-3">Supplier ID</dt><dd class="col-sm-9">@Model.SupplierId</dd>
+    <dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.SupplierName</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.PhoneNumber</dd>
+    <dt class="col-sm-3">Address</dt><dd class="col-sm-9">@Model.Address</dd>
+    <dt class="col-sm-3">City</dt><dd class="col-sm-9">@Model.City</dd>
+</dl>

@@ -1,0 +1,13 @@
+@model EO.Entities.OrderDetails
+
+@{ ViewData["Title"] = "Order Detail"; }
+
+<h2>Order Detail</h2>
+<dl class="row">
+    <dt class="col-sm-3">Order Item ID</dt><dd class="col-sm-9">@Model.OrderItemId</dd>
+    <dt class="col-sm-3">Order ID</dt><dd class="col-sm-9">@Model.OrderId</dd>
+    <dt class="col-sm-3">Product ID</dt><dd class="col-sm-9">@Model.ProductId</dd>
+    <dt class="col-sm-3">Quantity</dt><dd class="col-sm-9">@Model.Quantity</dd>
+    <dt class="col-sm-3">Unit Price</dt><dd class="col-sm-9">@Model.UnitPrice.ToString("N2")</dd>
+    <dt class="col-sm-3">Discount</dt><dd class="col-sm-9">@Model.Discount.ToString("N2")%</dd>
+</dl>

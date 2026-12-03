@@ -1,0 +1,15 @@
+@model EO.Entities.Order
+
+@{ ViewData["Title"] = "Order Details"; }
+
+<h2>Order Details</h2>
+<dl class="row">
+    <dt class="col-sm-3">Order ID</dt><dd class="col-sm-9">@Model.OrderId</dd>
+    <dt class="col-sm-3">Order Date</dt><dd class="col-sm-9">@Model.OrderDate.ToString("dd-MM-yyyy")</dd>
+    <dt class="col-sm-3">Shipped Date</dt><dd class="col-sm-9">@(Model.ShippedDate?.ToString("dd-MM-yyyy") ?? "Not shipped")</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.OrderStatus</dd>
+    <dt class="col-sm-3">Total Amount</dt><dd class="col-sm-9">@Model.TotalAmount.ToString("N2")</dd>
+    <dt class="col-sm-3">Customer ID</dt><dd class="col-sm-9">@Model.CustomerId</dd>
+    <dt class="col-sm-3">Employee ID</dt><dd class="col-sm-9">@Model.EmployeeId</dd>
+    <dt class="col-sm-3">Shipper ID</dt><dd class="col-sm-9">@(Model.ShipperId?.ToString() ?? "Not assigned")</dd>
+</dl>

@@ -1,0 +1,47 @@
+﻿@model IEnumerable<EO.Entities.Shipper>
+
+@{
+    ViewData["Title"] = "Shipper List";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Shipper Details</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Shipper ID</th>
+                <th>Shipper Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var shipper in Model)
+                {
+                    <tr>
+                        <td>@shipper.ShipperId</td>
+                        <td>@shipper.ShipperName</td>
+                        <td>@shipper.PhoneNumber</td>
+                        <td>@shipper.Email</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No shippers found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="EO.Application/EO.Application.csproj" />
+  <Project Path="EO.Dal/EO.Dal.csproj" />
+  <Project Path="EO.Entities/EO.Entities.csproj" />
+  <Project Path="EO.Repository/EO.Repository.csproj" />
+  <Project Path="EO.UI/EO.UI.csproj" />
+  <Project Path="WebApplication1/EO.WebUI.csproj" />
+</Solution>

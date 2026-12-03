@@ -1,0 +1,15 @@
+@model EO.Entities.Customer
+
+@{ ViewData["Title"] = "Customer Details"; }
+
+<h2>Customer Details</h2>
+<dl class="row">
+    <dt class="col-sm-3">Customer ID</dt><dd class="col-sm-9">@Model.CustomerId</dd>
+    <dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.CustomerName</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.PhoneNumber</dd>
+    <dt class="col-sm-3">Address</dt><dd class="col-sm-9">@Model.Address</dd>
+    <dt class="col-sm-3">City</dt><dd class="col-sm-9">@Model.City</dd>
+    <dt class="col-sm-3">State</dt><dd class="col-sm-9">@Model.State</dd>
+    <dt class="col-sm-3">Postal Code</dt><dd class="col-sm-9">@Model.PostalCode</dd>
+</dl>
