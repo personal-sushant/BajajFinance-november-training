@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio user-specific files
+.vs/
+*.user
+*.suo
+
+# Visual Studio Code settings
+.vscode/
+
+# Test results and coverage
+TestResults/
+*.trx
+coverage/
+
+# Generated files
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
