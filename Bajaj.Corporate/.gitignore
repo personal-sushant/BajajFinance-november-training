@@ -1,0 +1,55 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.DotSettings.user
+
+# Test results and coverage
+TestResults/
+*.trx
+.coverage
+.coveragexml
+coverage/
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+# ASP.NET Core / local development
+wwwroot/
+appsettings.Local.json
+appsettings.*.Local.json
+
+# User Secrets
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Certificates and local keys
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Local environment files
+.env
+.env.*
+!.env.example
