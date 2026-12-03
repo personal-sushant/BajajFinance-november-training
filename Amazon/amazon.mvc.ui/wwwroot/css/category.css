@@ -1,0 +1,216 @@
+/* Category list page styles. Self-contained: safe to add next to your existing CSS. */
+.cat-page {
+    --kw-ink: #1d1f22;
+    --kw-ink-2: #2a2d31;
+    --kw-gold: #e0a02b;
+    --kw-gold-dark: #c88a1a;
+    --kw-paper: #ffffff;
+    --kw-soft: #faf6ee;
+    --kw-line: #ece6d9;
+    --kw-muted: #6b6f76;
+}
+.cat-page .btn-gold { background: var(--kw-gold); border: 1px solid var(--kw-gold); color: #1d1f22; font-weight: 600; }
+.cat-page .btn-gold:hover { background: var(--kw-gold-dark); border-color: var(--kw-gold-dark); color: #fff; }
+.cat-page .cat-section { padding: 1.5rem 0 3.5rem; }
+.cat-page .empty-state { text-align: center; padding: 3rem 1rem; color: var(--kw-muted); }
+.cat-page .empty-state i { font-size: 2.5rem; color: var(--kw-gold); }
+.cat-page .empty-state h3 { font-size: 1.1rem; color: var(--kw-ink); margin-top: .5rem; }
+
+/* Page header (admin / list pages) */
+.page-header {
+    background: linear-gradient(135deg, var(--kw-ink) 0%, var(--kw-ink-2) 100%);
+    color: #fff;
+    padding: 2.25rem 0;
+    border-bottom: 3px solid var(--kw-gold);
+}
+.page-header h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: .25rem; }
+.page-header p { color: #c3c6cb; font-size: .9rem; }
+
+/* Category cards */
+.category-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.category-heading h2 {
+    margin: .2rem 0 0;
+    color: var(--kw-ink);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+.eyebrow {
+    color: var(--kw-gold-dark);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.category-count {
+    color: var(--kw-muted);
+    font-size: .85rem;
+    font-weight: 600;
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+.cat-page .category-card {
+    display: flex;
+    min-height: 245px;
+    flex-direction: column;
+    padding: 1.35rem;
+    border: 1px solid var(--kw-line);
+    border-radius: 1.15rem;
+    background: linear-gradient(145deg, #fff 0%, #fffaf1 100%);
+    box-shadow: 0 8px 24px rgba(29, 31, 34, .06);
+    overflow: hidden;
+    position: relative;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.cat-page .category-card::after {
+    content: "";
+    width: 120px;
+    height: 120px;
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    border-radius: 50%;
+    background: rgba(224, 160, 43, .14);
+}
+.cat-page .category-card:hover {
+    border-color: var(--kw-gold);
+    box-shadow: 0 16px 34px rgba(29, 31, 34, .13);
+    transform: translateY(-5px);
+}
+.category-card-top,
+.category-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    position: relative;
+    z-index: 1;
+}
+.category-number {
+    color: var(--kw-muted);
+    font-size: .75rem;
+    font-weight: 700;
+}
+.category-avatar {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--kw-ink);
+    color: var(--kw-gold);
+    font-size: 1.35rem;
+    font-weight: 800;
+    box-shadow: 0 8px 16px rgba(29, 31, 34, .16);
+}
+.category-card-content {
+    flex: 1;
+    padding: 1.2rem 0 1rem;
+    position: relative;
+    z-index: 1;
+}
+.category-card-content h2 {
+    margin: 0 0 .45rem;
+    color: var(--kw-ink);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+.category-card-content p {
+    margin: 0;
+    color: var(--kw-muted);
+    font-size: .85rem;
+    line-height: 1.55;
+}
+.category-shop-link {
+    color: var(--kw-gold-dark);
+    font-size: .8rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+.category-shop-link:hover { color: var(--kw-ink); }
+.category-shop-link i { margin-left: .25rem; }
+.category-admin-actions {
+    display: flex;
+    gap: .35rem;
+}
+.category-icon-btn {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid var(--kw-line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .8);
+    color: var(--kw-ink);
+    text-decoration: none;
+}
+.category-icon-btn:hover { background: var(--kw-ink); border-color: var(--kw-ink); color: #fff; }
+.category-icon-btn-danger { color: #c0392b; }
+.category-icon-btn-danger:hover { background: #c0392b; border-color: #c0392b; color: #fff; }
+
+/* Legacy data-card styles retained for other category-related screens. */
+.data-card {
+    background: var(--kw-paper);
+    border: 1px solid var(--kw-line);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(29, 31, 34, .06);
+}
+.data-card-head { padding: 1rem 1.25rem; border-bottom: 1px solid var(--kw-line); background: var(--kw-soft); font-size: .9rem; }
+.data-table { --bs-table-bg: transparent; font-size: .9rem; }
+.data-table thead th {
+    background: var(--kw-paper);
+    color: var(--kw-muted);
+    font-size: .75rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--kw-line);
+    padding: .9rem 1.25rem;
+}
+.data-table tbody td { padding: 1rem 1.25rem; border-color: var(--kw-line); }
+.data-table tbody tr:hover { background: var(--kw-soft); }
+
+.id-pill {
+    display: inline-block;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: var(--kw-soft);
+    border: 1px solid var(--kw-line);
+    font-size: .78rem;
+    font-weight: 600;
+}
+.cat-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--kw-ink);
+    color: var(--kw-gold);
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* Icon buttons */
+.icon-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--kw-line);
+    border-radius: 8px;
+    background: var(--kw-paper);
+    color: var(--kw-ink);
+    text-decoration: none;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.icon-btn:hover { background: var(--kw-ink); border-color: var(--kw-ink); color: #fff; }
+.icon-btn-danger { color: #c0392b; }
+.icon-btn-danger:hover { background: #c0392b; border-color: #c0392b; color: #fff; }

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="amazon.application/amazon.application.csproj" />
+    <Project Path="amazon.dal/amazon.dal.csproj" Id="61caaef1-fadd-4999-9bc4-c50b4aeb8396" />
+    <Project Path="amazon.domain/amazon.domain.csproj" />
+    <Project Path="amazon.infrastructure/amazon.infrastructure.csproj" />
+    <Project Path="amazon.mvc.ui/amazon.mvc.ui.csproj" />
+    <Project Path="WebApi/WebApi.csproj" Id="1cd62be8-cbb6-421a-bcaf-6ece1a02d64e" />
+  </Folder>
+</Solution>

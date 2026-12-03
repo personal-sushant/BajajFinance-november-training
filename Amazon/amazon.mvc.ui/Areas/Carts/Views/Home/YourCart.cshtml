@@ -1,0 +1,205 @@
+@model List<amazon.domain.ViewModels.YourCartVM>
+
+@{
+    ViewData["Title"] = "Your Cart";
+
+    const int MinQty = 1;
+    const int MaxQty = 10;
+
+    var items = Model ?? new List<amazon.domain.ViewModels.YourCartVM>();
+    double originalTotal = items.Sum(i => i.Price * i.Quantity);
+    double finalTotal = items.Sum(i => i.TotalPrice);
+    double savings = originalTotal - finalTotal;
+    int itemCount = items.Sum(i => i.Quantity);
+}
+
+<link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+
+<div class="cart-page">
+    <section class="page-header">
+        <div class="container-xl d-flex align-items-center gap-3">
+            <span class="header-icon"><i class="bi bi-bag-check"></i></span>
+            <div>
+                <h1>Your cart</h1>
+                <p class="mb-0">@(itemCount == 0 ? "Your cart is empty." : $"{itemCount} {(itemCount == 1 ? "item" : "items")} ready for checkout.")</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cart-section">
+        <div class="container-xl">
+
+            @if (TempData["CartMessage"] is string message)
+            {
+                <div class="cart-alert" role="status"><i class="bi bi-info-circle"></i> @message</div>
+            }
+
+            @if (items.Count > 0)
+            {
+                <div class="row g-4">
+                    <!-- Items -->
+                    <div class="col-lg-8">
+                        <div class="list-head">
+                            <strong>@items.Count @(items.Count == 1 ? "product" : "products")</strong>
+                            <button type="button" class="btn-empty" data-bs-toggle="modal" data-bs-target="#emptyCartModal">
+                                <i class="bi bi-trash3"></i> Empty my cart
+                            </button>
+                        </div>
+
+                        @foreach (var item in items)
+                        {
+                            <article class="cart-item">
+                                <div class="cart-thumb">
+                                    @if (!string.IsNullOrWhiteSpace(item.Picture))
+                                    {
+                                        <img src="~/@Url.Content(item.Picture)" alt="@item.ProductName" loading="lazy" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-image"></i>
+                                    }
+                                </div>
+
+                                <div class="cart-info">
+                                    <span class="cart-cat">@item.CategoryName</span>
+                                    <h2 class="cart-name">@item.ProductName</h2>
+                                    <div class="cart-meta">
+                                        <span><i class="bi bi-rulers"></i> Size @item.Size</span>
+                                        @if (item.Discount > 0)
+                                        {
+                                            <span class="cart-badge">@item.Discount% off</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- Quantity stepper: min 1, max 10 -->
+                                <div class="cart-qty">
+                                    <div class="qty-stepper">
+
+                                        <!-- Decrease quantity -->
+                                        <form asp-area="Carts"
+                                              asp-controller="Home"
+                                              asp-action="UpdateQuantity"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <input type="hidden" name="quantity" value="@(item.Quantity - 1)" />
+
+                                            <button type="submit"
+                                                    class="qty-btn"
+                                                    disabled="@(item.Quantity <= MinQty)">
+                                                <i class="bi bi-dash-lg"></i>
+                                            </button>
+                                        </form>
+
+                                        <span class="qty-value">@item.Quantity</span>
+
+                                        <!-- Increase quantity -->
+                                        <form asp-area="Carts"
+                                              asp-controller="Home"
+                                              asp-action="UpdateQuantity"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <input type="hidden" name="quantity" value="@(item.Quantity + 1)" />
+
+                                            <button type="submit"
+                                                    class="qty-btn"
+                                                    disabled="@(item.Quantity >= MaxQty)">
+                                                <i class="bi bi-plus-lg"></i>
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </div>
+
+                                <div class="cart-price">
+                                    <div class="cart-total">@item.TotalPrice.ToString("C")</div>
+                                    @if (item.Discount > 0)
+                                    {
+                                        <div class="cart-old">@((item.Price * item.Quantity).ToString("C"))</div>
+                                    }
+                                    @if (item.Quantity > 1)
+                                    {
+                                        <div class="cart-each">@item.Price.ToString("C") each</div>
+                                    }
+
+                                    <!-- Deletes only this item -->
+                                    <form asp-area="Carts" asp-controller="Home" asp-action="Remove" method="post" class="mt-2">
+                                         @Html.AntiForgeryToken()
+                                         <input type="hidden" name="id" value="@item.CartItemId" />
+                                        <button type="submit" class="btn-delete" aria-label="Delete @item.ProductName from cart">
+                                            <i class="bi bi-trash3"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </article>
+                        }
+
+                        <a class="back-link" asp-area="Products" asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-arrow-left"></i> Continue shopping
+                        </a>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="col-lg-4">
+                        <aside class="cart-summary">
+                            <h2>Order summary</h2>
+
+                            <div class="sum-row"><span>Subtotal (@itemCount @(itemCount == 1 ? "item" : "items"))</span><span>@originalTotal.ToString("C")</span></div>
+                            @if (savings > 0)
+                            {
+                                <div class="sum-row sum-save"><span>You save</span><span>-@savings.ToString("C")</span></div>
+                            }
+                            <div class="sum-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+
+                            <div class="sum-total"><span>Total</span><span>@finalTotal.ToString("C")</span></div>
+
+                            <a class="btn btn-gold btn-lg w-100" asp-area="Carts" asp-controller="Home" asp-action="Checkout">
+                                <i class="bi bi-lock"></i> Proceed to checkout
+                            </a>
+
+                            <ul class="sum-trust list-unstyled">
+                                <li><i class="bi bi-shield-check"></i> Secure payment</li>
+                                <li><i class="bi bi-arrow-repeat"></i> Easy returns within 7 days</li>
+                                <li><i class="bi bi-truck"></i> Fast delivery</li>
+                            </ul>
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- Empty cart confirmation -->
+                <div class="modal fade cart-modal" id="emptyCartModal" tabindex="-1" aria-labelledby="emptyCartTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body text-center p-4">
+                                <span class="modal-icon"><i class="bi bi-trash3"></i></span>
+                                <h3 id="emptyCartTitle">Empty your cart?</h3>
+                                <p class="text-muted mb-4">This removes all @items.Count @(items.Count == 1 ? "product" : "products") from your cart. This can't be undone.</p>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Keep items</button>
+                                    <form asp-area="Carts" asp-controller="Home" asp-action="EmptyCart" method="post">
+                                        <button type="submit" class="btn btn-danger">Yes, empty cart</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-bag"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added any shoes yet.</p>
+                    <a class="btn btn-gold" asp-area="Products" asp-controller="Home" asp-action="Index">Start shopping</a>
+                </div>
+            }
+        </div>
+    </section>
+</div>

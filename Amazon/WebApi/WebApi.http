@@ -1,0 +1,28 @@
+@WebApi_HostAddress = http://localhost:5237
+
+GET {{WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{WebApi_HostAddress}}/api/customers
+Accept: application/json
+
+###
+
+GET {{WebApi_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+POST {{WebApi_HostAddress}}/api/customers
+Content-Type: application/json
+
+{
+  "contactName": "Jane Customer",
+  "address": "123 Main Street",
+  "city": "Seattle",
+  "phone": "555-0100",
+  "email": "jane@example.com",
+  "zipcode": 98101
+}

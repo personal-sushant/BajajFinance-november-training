@@ -1,0 +1,51 @@
+﻿@model List<amazon.domain.Category>
+
+@{
+    ViewData["Title"] = "Category List";
+}
+
+<h2>Category List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Category</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Category ID</th>
+            <th>Category Name</th>
+            <th>Category Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.CategoryId</td>
+                <td>@category.CategoryName</td>
+                <td>@category.Description</td>
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@category.CategoryId"
+                       class="btn btn-info btn-sm">Details</a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@category.CategoryId"
+                       class="btn btn-warning btn-sm">Edit</a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@category.CategoryId"
+                       class="btn btn-danger btn-sm">Delete</a>
+
+                    <a asp-area="Products" asp-controller="Home"
+                       asp-action="CatWiseProducts"
+                       asp-route-Id="@category.CategoryId"
+                       class="btn btn-success btn-sm">Show Products</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

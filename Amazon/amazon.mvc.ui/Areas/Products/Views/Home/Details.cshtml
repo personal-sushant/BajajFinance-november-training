@@ -1,0 +1,279 @@
+﻿@model amazon.domain.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+
+    // ---- Demo values (random, but stable per product so they don't change on refresh) ----
+    var rnd = new Random(Model.ProductId);
+    decimal unitPrice = Convert.ToDecimal(Model.UnitPrice);
+    decimal actualPrice = Math.Round(unitPrice * (decimal)(1.15 + rnd.NextDouble() * 0.25), 0); // 15%-40% above unit price
+    double rating = Math.Round(3.5 + rnd.NextDouble() * 1.4, 1);                                  // 3.5 - 4.9
+    int reviewCount = rnd.Next(40, 2500);
+    double ratingPercent = rating / 5.0 * 100;
+
+    decimal discount = Convert.ToDecimal(Model.Discount);
+    decimal finalPrice = Math.Round(unitPrice - (unitPrice * discount / 100), 0);
+
+    bool inStock = Model.Quantity > 0;
+    bool lowStock = Model.Quantity > 0 && Model.Quantity <= 10;
+}
+
+<style>
+    .pd-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .pd-card {
+        border: 0;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 .75rem 2rem rgba(20, 33, 28, .12);
+    }
+
+    /* image panel */
+    .pd-media {
+        background: radial-gradient(circle at 30% 20%, #ffffff 0%, #e8efe9 70%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2.5rem;
+        min-height: 420px;
+        position: relative;
+    }
+
+        .pd-media img {
+            max-width: 100%;
+            max-height: 340px;
+            object-fit: contain;
+            filter: drop-shadow(0 18px 18px rgba(0,0,0,.25));
+        }
+
+    .pd-ribbon {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: #1f6f43;
+        color: #fff;
+        font-weight: 600;
+        padding: .35rem .8rem;
+        border-radius: 2rem;
+        font-size: .9rem;
+    }
+
+    /* title + rating */
+    .pd-title {
+        font-weight: 700;
+        letter-spacing: -.5px;
+    }
+
+    .pd-sub {
+        color: #6b7770;
+    }
+
+    .stars {
+        position: relative;
+        display: inline-block;
+        font-size: 1.25rem;
+        line-height: 1;
+        color: #d5dbd7;
+    }
+
+        .stars::before {
+            content: "★★★★★";
+        }
+
+        .stars .fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            color: #f5a623;
+        }
+
+            .stars .fill::before {
+                content: "★★★★★";
+            }
+
+    .rating-pill {
+        background: #1f6f43;
+        color: #fff;
+        font-weight: 600;
+        border-radius: .5rem;
+        padding: .15rem .55rem;
+    }
+
+    /* price block */
+    .price-box {
+        background: #f3f7f4;
+        border-left: 5px solid #1f6f43;
+        border-radius: .75rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .price-now {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #14211b;
+    }
+
+    .price-old {
+        text-decoration: line-through;
+        color: #8a948e;
+        font-size: 1.1rem;
+    }
+
+    .price-off {
+        color: #1f6f43;
+        font-weight: 600;
+    }
+
+    /* spec grid */
+    .spec {
+        border: 1px solid #e3e9e5;
+        border-radius: .75rem;
+        padding: .7rem .9rem;
+        height: 100%;
+        background: #fff;
+    }
+
+        .spec small {
+            display: block;
+            color: #7b867f;
+        }
+
+        .spec span {
+            font-weight: 600;
+            color: #14211b;
+        }
+
+    .pd-footer {
+        background: #f7f9f8;
+        border-top: 1px solid #e3e9e5;
+    }
+</style>
+
+<div class="pd-wrap py-4">
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index" asp-route-categoryId="@Model.CategoryId">Products</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="card pd-card">
+        <div class="row g-0">
+
+            <!-- Image -->
+            <div class="col-lg-5">
+                <div class="pd-media h-100">
+                    @if (discount > 0)
+                    {
+                        <span class="pd-ribbon">@discount.ToString("0.##")% OFF</span>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Picture))
+                    {
+                        <img src="~/@Url.Content(Model.Picture)" alt="@Model.ProductName" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No image available</span>
+                    }
+                </div>
+            </div>
+
+            <!-- Details -->
+            <div class="col-lg-7">
+                <div class="card-body p-4 p-lg-5">
+
+                    <div class="mb-2">
+                        <span class="badge text-bg-dark">@Model.ShoeType</span>
+                        <span class="badge text-bg-secondary">@Model.Gender</span>
+                        @if (Model.Category != null)
+                        {
+                            <span class="badge text-bg-success">@Model.Category.CategoryName</span>
+                        }
+                    </div>
+
+                    <h1 class="pd-title h2 mb-1">@Model.ProductName</h1>
+                    <p class="pd-sub mb-2">@Model.Description</p>
+
+                    <!-- Rating -->
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="rating-pill">@rating.ToString("0.0") ★</span>
+                        <span class="stars" title="@rating out of 5">
+                            <span class="fill" style="width:@ratingPercent.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)%"></span>
+                        </span>
+                        <span class="pd-sub small">(@reviewCount.ToString("N0") ratings)</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="price-box mb-4">
+                        <div class="d-flex flex-wrap align-items-baseline gap-3">
+                            <span class="price-now">₹@unitPrice.ToString("N0")</span>
+                            <span class="price-old">₹@actualPrice.ToString("N0")</span>
+                            <span class="price-off">
+                                Save ₹@((actualPrice - unitPrice).ToString("N0"))
+                            </span>
+                        </div>
+                        <div class="small text-muted mt-1">
+                            Actual price ₹@actualPrice.ToString("N0")
+                            @if (discount > 0)
+                            {
+                                <text> &bull; Extra @discount.ToString("0.##")% discount at checkout: <strong class="text-success">₹@finalPrice.ToString("N0")</strong></text>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="mb-4">
+                        @if (!inStock)
+                        {
+                            <span class="badge text-bg-danger fs-6">Out of stock</span>
+                        }
+                        else if (lowStock)
+                        {
+                            <span class="badge text-bg-warning fs-6">Only @Model.Quantity left</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-success fs-6">In stock</span>
+                            <span class="pd-sub ms-2">@Model.Quantity units available</span>
+                        }
+                    </div>
+
+                    <!-- Specs -->
+                    <div class="row g-3">
+                         
+                        <div class="col-6 col-md-4">
+                            <div class="spec"><small>Made in</small><span>@Model.MadeIn</span></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="spec"><small>Manufactured</small><span>@Model.ManufacturingDate.ToString("dd-MM-yyyy")</span></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="spec"><small>Warranty</small><span>@Model.WarrantyPeriod</span></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="spec"><small>Return policy</small><span>@Model.ReturnPolicy</span></div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="spec"><small>Category</small><span>@(Model.Category?.CategoryName ?? "—")</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer pd-footer p-3 d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-warning px-4">Edit</a>
+            <a asp-action="Index" asp-route-categoryId="@Model.CategoryId" class="btn btn-outline-secondary">Back to Products</a>
+        </div>
+    </div>
+</div>

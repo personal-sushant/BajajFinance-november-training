@@ -1,0 +1,88 @@
+@model amazon.mvc.ui.Areas.Carts.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container py-5">
+    <h1>Checkout</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form id="payment-form" asp-area="Carts" asp-controller="Home" asp-action="VerifyPayment" method="post">
+                <input type="hidden" name="razorpayPaymentId" id="razorpayPaymentId" />
+                <input type="hidden" name="razorpayOrderId" id="razorpayOrderId" value="@Model.RazorpayOrderId" />
+                <input type="hidden" name="razorpaySignature" id="razorpaySignature" />
+
+                <h2>Billing address</h2>
+                <div class="mb-3">
+                    <label class="form-label" for="Name">Name</label>
+                    <input class="form-control" id="Name" name="Name" required maxlength="100" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="Address">Address</label>
+                    <textarea class="form-control" id="Address" name="Address" required maxlength="500"></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="City">City</label>
+                        <input class="form-control" id="City" name="City" required maxlength="100" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="State">State</label>
+                        <input class="form-control" id="State" name="State" required maxlength="100" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="PostalCode">Postal code</label>
+                    <input class="form-control" id="PostalCode" name="PostalCode" required maxlength="20" />
+                </div>
+                <button type="button" id="pay-button" class="btn btn-primary btn-lg">Pay ₹@Model.Total.ToString("N2")</button>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="card p-4">
+                <h2>Order summary</h2>
+                <p>Subtotal: <strong>₹@Model.Subtotal.ToString("N2")</strong></p>
+                <p>CGST: <strong>₹@Model.Cgst.ToString("N2")</strong></p>
+                <p>SGST: <strong>₹@Model.Sgst.ToString("N2")</strong></p>
+                <hr />
+                <p class="fs-4">Total: <strong>₹@Model.Total.ToString("N2")</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.getElementById('pay-button').addEventListener('click', function () {
+        const form = document.getElementById('payment-form');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        document.getElementById('pay-button').disabled = true;
+        const options = {
+            key: @Json.Serialize(Model.RazorpayKeyId),
+            amount: @Model.AmountInPaise,
+            currency: 'INR',
+            name: 'Amazon Store',
+            description: 'Order payment',
+            order_id: @Json.Serialize(Model.RazorpayOrderId),
+            prefill: { email: @Json.Serialize(Model.Email) },
+            modal: { ondismiss: function () { document.getElementById('pay-button').disabled = false; } },
+            handler: function (response) {
+                document.getElementById('razorpayPaymentId').value = response.razorpay_payment_id;
+                document.getElementById('razorpayOrderId').value = response.razorpay_order_id;
+                document.getElementById('razorpaySignature').value = response.razorpay_signature;
+                form.submit();
+            }
+        };
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function (response) {
+            alert('Payment failed: ' + (response.error && response.error.description ? response.error.description : 'please try again.'));
+        });
+        rzp.open();
+    });
+</script>

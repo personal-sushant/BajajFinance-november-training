@@ -1,0 +1,41 @@
+@model IReadOnlyList<amazon.domain.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container py-5">
+    <h1>My Orders</h1>
+    @if (TempData["OrderMessage"] is string message)
+    {
+        <div class="alert alert-success">@message</div>
+    }
+    @if (Model.Count == 0)
+    {
+        <p>You have not placed any orders yet.</p>
+    }
+    else
+    {
+        foreach (var order in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>Order #@order.OrderId</strong>
+                        <span class="badge text-bg-secondary">@order.DeliveryStatus</span>
+                    </div>
+                    <div>Total: ₹@order.Total.ToString("N2")</div>
+                    <div>Date: @order.OrderDateUtc.ToLocalTime().ToString("dd MMM yyyy")</div>
+                    @if (order.DeliveryStatus is "Pending" or "Confirmed")
+                    {
+                        <form asp-action="CancelOrder" method="post" class="mt-2">
+                            <input type="hidden" name="id" value="@order.OrderId" />
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger">Cancel order</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>

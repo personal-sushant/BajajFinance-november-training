@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using amazon.mvc.ui.Data
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<span class="d-inline-flex align-items-center gap-3">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a style="color:#fff;text-decoration:none;font-weight:600"
+           href="/Identity/Account/Manage">Hello @UserManager.GetUserName(User)!</a>
+
+        <form action="/Identity/Account/Logout?returnUrl=%2F" method="post" class="m-0">
+            @Html.AntiForgeryToken()
+            <button type="submit"
+                    style="color:#fff;background:none;border:0;padding:0;font-weight:600">
+                Logout
+            </button>
+        </form>
+    }
+    else
+    {
+        <a style="color:#fff;text-decoration:none;font-weight:600"
+           href="/Identity/Account/Register">Register</a>
+        <a style="color:#fff;text-decoration:none;font-weight:600"
+           href="/Identity/Account/Login">Login</a>
+    }
+</span>
