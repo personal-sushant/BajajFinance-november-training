@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoes: ShoeWorld</title>
+<style>
+  :root {
+    --nav: #131921; --subnav: #232f3e; --bg: #eaeded; --card: #fff;
+    --ink: #0f1111; --muted: #565959; --line: #ddd;
+    --link: #007185; --hover: #c7511f; --deal: #cc0c39; --ok: #007600; --low: #b12704;
+    --search: #febd69; --cart: #ffd814; --cart-h: #f7ca00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 Arial, "Helvetica Neue", sans-serif; }
+  a { color: var(--link); text-decoration: none; } a:hover { color: var(--hover); text-decoration: underline; }
+  button, select, input { font: inherit; }
+  :focus-visible { outline: 2px solid #e77600; outline-offset: 1px; }
+
+  .nav { background: var(--nav); display: flex; align-items: center; gap: 14px; padding: 8px 16px; }
+  .logo { font-size: 24px; font-weight: 700; color: #fff; padding: 4px 8px; border: 1px solid transparent; border-radius: 2px; }
+  .logo:hover { border-color: #fff; color: #fff; text-decoration: none; } .logo span { color: var(--search); }
+  .search { flex: 1; display: flex; max-width: 860px; border-radius: 6px; overflow: hidden; }
+  .search input { flex: 1; min-width: 0; border: 0; padding: 0 12px; height: 40px; font-size: 15px; }
+  .search button { width: 46px; border: 0; background: var(--search); cursor: pointer; font-size: 18px; }
+  .nav-link { color: #fff; background: none; border: 1px solid transparent; border-radius: 2px; padding: 6px 8px; cursor: pointer; font-size: 13px; }
+  .nav-link:hover { border-color: #fff; text-decoration: none; color: #fff; }
+  .subnav { background: var(--subnav); color: #fff; padding: 6px 16px; display: flex; gap: 16px; }
+
+  .bar { background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 16px; box-shadow: 0 2px 4px rgba(15,17,17,.15); }
+  .bar select { background: #f0f2f2; border: 1px solid #d5d9d9; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+
+  .layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1600px; margin: 0 auto; }
+  .side { background: #fff; padding: 16px; margin: 16px 0 16px 16px; border-radius: 8px; align-self: start; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  .side summary { display: none; }
+  .side fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0 0 12px; padding: 0 0 12px; }
+  .side fieldset:last-of-type { border-bottom: 0; }
+  .side legend { padding: 0; font-weight: 700; margin-bottom: 4px; }
+  .side label { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
+  .side label:hover { color: var(--hover); }
+  .side label small { margin-left: auto; color: var(--muted); }
+  .side input[type=checkbox], .side input[type=radio] { accent-color: #e77600; }
+  .side .row { display: flex; gap: 8px; align-items: center; }
+  .side input[type=number], .side input[type=date], .side input[type=text] { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid #a6a6a6; border-radius: 4px; }
+  .side .go { margin-top: 6px; }
+  .link-btn { background: none; border: 0; color: var(--link); cursor: pointer; padding: 0; }
+  .link-btn:hover { color: var(--hover); text-decoration: underline; }
+
+  .results { padding: 16px; min-width: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid transparent; transition: box-shadow .15s, border-color .15s; }
+  .card:hover { box-shadow: 0 6px 18px rgba(15,17,17,.18); border-color: #d5d9d9; }
+  .stage { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; padding: 18px; background: radial-gradient(circle at 50% 40%, #fff 0, #f3f4f6 70%); }
+  .stage img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .2s; }
+  .card:hover .stage img { transform: scale(1.05); }
+  .badge { position: absolute; top: 10px; left: 10px; background: var(--deal); color: #fff; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 4px; }
+  .pid { position: absolute; top: 10px; right: 10px; font-size: 11px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 2px 8px; }
+  .body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; font-weight: 700; color: #232f3e; background: #e7edf5; border-radius: 10px; padding: 2px 9px; }
+  .chip.alt { background: #fdf0d9; color: #7a4a00; }
+  .card h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .card h2 a { color: var(--ink); } .card h2 a:hover { color: var(--hover); }
+  .desc { margin: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .price { display: flex; align-items: flex-start; line-height: 1; margin-top: 2px; }
+  .sym, .frac { font-size: 13px; margin-top: 3px; } .whole { font-size: 28px; }
+  .mrp { color: var(--muted); font-size: 13px; } .save { color: var(--deal); }
+  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12.5px; padding: 10px 0 0; border-top: 1px dashed var(--line); }
+  .facts dt { color: var(--muted); } .facts dd { margin: 0; text-align: right; font-weight: 600; }
+  .stock { font-weight: 700; } .stock.ok { color: var(--ok); } .stock.low, .stock.out { color: var(--low); }
+  .actions { display: grid; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .btn { display: block; text-align: center; border-radius: 20px; padding: 8px 12px; cursor: pointer; font-size: 13px; color: var(--ink); }
+  .btn:hover { text-decoration: none; color: var(--ink); }
+  .btn.cart { background: var(--cart); border: 1px solid #fcd200; } .btn.cart:hover { background: var(--cart-h); }
+  .btn.ghost { background: #fff; border: 1px solid #d5d9d9; } .btn.ghost:hover { background: #f7fafa; }
+  .btn[aria-disabled="true"] { background: #e7e9ec; border-color: #d5d9d9; color: var(--muted); pointer-events: none; }
+
+  .pager { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 26px 0 8px; flex-wrap: wrap; }
+  .pager button { min-width: 40px; height: 36px; padding: 0 12px; border: 1px solid #d5d9d9; border-radius: 6px; background: #fff; cursor: pointer; }
+  .pager button:hover:not(:disabled) { background: #f7fafa; }
+  .pager button[aria-current="page"] { background: #f0f2f2; border-color: #e77600; font-weight: 700; }
+  .pager button:disabled:not([aria-current]) { opacity: .5; cursor: not-allowed; }
+  .state { grid-column: 1 / -1; background: #fff; border-radius: 10px; text-align: center; padding: 48px 16px; }
+  .state h2 { margin: 0 0 6px; font-size: 20px; } .state p { color: var(--muted); max-width: 56ch; margin: 0 auto 14px; }
+  .state .btn { display: inline-block; padding: 8px 26px; }
+  .skel { height: 440px; border-radius: 10px; background: linear-gradient(90deg,#f4f4f4 25%,#e8e8e8 50%,#f4f4f4 75%); background-size: 200% 100%; animation: sh 1.3s linear infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .card, .stage img { transition: none; } }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; max-height: none; margin: 12px 12px 0; }
+    .side summary { display: block; cursor: pointer; font-weight: 700; }
+    .nav { flex-wrap: wrap; } .search { order: 3; flex-basis: 100%; }
+    .results { padding: 12px; } .grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+    .whole { font-size: 22px; } .body { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#" aria-label="ShoeWorld home">shoe<span>world</span></a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search by name, description or product ID" aria-label="Search shoes">
+      <button type="submit" aria-label="Search">&#128269;</button>
+    </form>
+    <button class="nav-link" id="fetchProducts" type="button">Refresh</button>
+    <a class="nav-link" id="cartLink" href="#">&#128722; Cart</a>
+  </div>
+  <div class="subnav"><b>All shoes</b><span id="subnavCount"></span></div>
+</header>
+
+<div class="bar">
+  <span id="count" aria-live="polite">Loading…</span>
+  <label>Sort by:
+    <select id="sortSelect">
+      <option value="featured">Featured</option>
+      <option value="asc">Name: A to Z</option>
+      <option value="desc">Name: Z to A</option>
+      <option value="priceAsc">Price: Low to High</option>
+      <option value="priceDesc">Price: High to Low</option>
+      <option value="discount">Biggest Discount</option>
+      <option value="newest">Newest Manufactured</option>
+      <option value="oldest">Oldest Manufactured</option>
+      <option value="stock">Most in Stock</option>
+    </select>
+  </label>
+</div>
+
+<div class="layout">
+  <aside class="side">
+    <details id="filterBox" open>
+      <summary id="filterSummary">Filters</summary>
+      <div id="facets"></div>
+
+      <fieldset>
+        <legend>Price (after discount)</legend>
+        <div class="row"><input type="number" id="fMin" min="0" placeholder="Min ₹" aria-label="Minimum price"> <span>to</span> <input type="number" id="fMax" min="0" placeholder="Max ₹" aria-label="Maximum price"></div>
+      </fieldset>
+      <fieldset id="gDiscount">
+        <legend>Discount</legend>
+        <label><input type="radio" name="discount" value="0" checked> All discounts</label>
+        <label><input type="radio" name="discount" value="10"> 10% off or more</label>
+        <label><input type="radio" name="discount" value="25"> 25% off or more</label>
+        <label><input type="radio" name="discount" value="50"> 50% off or more</label>
+        <label><input type="radio" name="discount" value="70"> 70% off</label>
+      </fieldset>
+      <fieldset>
+        <legend>Availability</legend>
+        <label><input type="checkbox" id="fStock"> In stock only</label>
+        <input type="number" id="fQty" min="0" placeholder="Minimum quantity" aria-label="Minimum quantity" style="margin-top:6px">
+      </fieldset>
+      <fieldset>
+        <legend>Manufacturing date</legend>
+        <div class="row"><input type="date" id="fFrom" aria-label="Manufactured from"> <span>to</span> <input type="date" id="fTo" aria-label="Manufactured to"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Product ID</legend>
+        <input type="number" id="fPid" min="1" placeholder="Exact ID" aria-label="Product ID">
+      </fieldset>
+      <fieldset>
+        <legend>Picture</legend>
+        <label><input type="checkbox" id="fPic"> Only products with a picture</label>
+      </fieldset>
+      <button class="link-btn" id="resetFilters" type="button">Clear all filters</button>
+    </details>
+  </aside>
+
+  <main class="results">
+    <div class="grid" id="productList"></div>
+    <nav class="pager" id="pagination" aria-label="Pages"></nav>
+  </main>
+</div>
+
+<script>
+  const apiUrl = 'https://localhost:7000/api/products';
+  const siteUrl = new URL(apiUrl).origin;   // your MVC site; change if it runs elsewhere
+  const pageSize = 12;
+  let products = [];
+  let currentPage = 1;
+
+  // Checkbox facets: one per text/category field of the product
+  const FACETS = [
+    { key: 'shoeType',       label: 'Shoe type',     get: p => p.shoeType },
+    { key: 'gender',         label: 'Gender',        get: p => p.gender || 'Not specified' },
+    { key: 'madeIn',         label: 'Made in',       get: p => p.madeIn },
+    { key: 'warrantyPeriod', label: 'Warranty',      get: p => p.warrantyPeriod },
+    { key: 'returnPolicy',   label: 'Return policy', get: p => p.returnPolicy },
+    { key: 'categoryId',     label: 'Category',      get: p => 'Category ' + p.categoryId }
+  ];
+  const sel = Object.fromEntries(FACETS.map(f => [f.key, new Set()]));
+
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const finalPrice = p => p.unitPrice - (p.unitPrice * (p.discount || 0) / 100);
+  const inr = n => Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const day = p => String(p.manufacturingDate || '').slice(0, 10);
+  const monthYear = p => p.manufacturingDate ? new Date(p.manufacturingDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : '';
+  const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><path d="M12 56c0-8 6-10 12-14l8-18 10 6 14 8c10 4 22 6 30 12 6 4 8 8 8 12v2H12z" fill="none" stroke="#999" stroke-width="3" stroke-linejoin="round"/></svg>');
+  $('cartLink').href = siteUrl + '/Carts/Home/YourCart';
+
+  // ---------- Data ----------
+  async function fetchProducts() {
+    $('count').textContent = 'Loading…';
+    $('pagination').innerHTML = '';
+    $('productList').innerHTML = '<div class="skel"></div>'.repeat(4);
+    try {
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error(`The server answered with status ${res.status}.`);
+      products = await res.json();
+      currentPage = 1;
+      buildFacets();
+      render();
+    } catch (err) {
+      console.error('Error fetching products:', err);
+      products = [];
+      $('count').textContent = 'Products could not be loaded';
+      $('productList').innerHTML = `<div class="state"><h2>We can't reach the product API</h2>
+        <p>${esc(err.message)} Check that the API is running at ${esc(apiUrl)}, that its HTTPS certificate is trusted, and that CORS allows this page.</p>
+        <button class="btn cart" id="retry" type="button">Try again</button></div>`;
+      $('retry').addEventListener('click', fetchProducts);
+    }
+  }
+
+  // Build checkbox lists (with counts) from the data
+  function buildFacets() {
+    $('facets').innerHTML = '';
+    FACETS.forEach(f => {
+      const counts = new Map();
+      products.forEach(p => { const v = String(f.get(p) ?? ''); if (v) counts.set(v, (counts.get(v) || 0) + 1); });
+      [...sel[f.key]].forEach(v => { if (!counts.has(v)) sel[f.key].delete(v); });
+      if (!counts.size) return;
+      const fs = document.createElement('fieldset');
+      fs.innerHTML = `<legend>${f.label}</legend>`;
+      [...counts].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).forEach(([v, n]) => {
+        const l = document.createElement('label');
+        l.innerHTML = `<input type="checkbox" ${sel[f.key].has(v) ? 'checked' : ''}> ${esc(v)} <small>${n}</small>`;
+        l.querySelector('input').addEventListener('change', e => { e.target.checked ? sel[f.key].add(v) : sel[f.key].delete(v); onChange(); });
+        fs.appendChild(l);
+      });
+      $('facets').appendChild(fs);
+    });
+  }
+
+  // ---------- Filter / sort ----------
+  const num = id => $(id).value === '' ? null : Number($(id).value);
+
+  function activeFilters() {
+    let n = FACETS.reduce((s, f) => s + sel[f.key].size, 0);
+    ['fMin', 'fMax', 'fQty', 'fFrom', 'fTo', 'fPid'].forEach(id => { if ($(id).value !== '') n++; });
+    if ($('fStock').checked) n++;
+    if ($('fPic').checked) n++;
+    if (document.querySelector('input[name=discount]:checked').value !== '0') n++;
+    return n;
+  }
+
+  function visible() {
+    const q = $('searchInput').value.trim().toLowerCase();
+    const minP = num('fMin'), maxP = num('fMax'), minQ = num('fQty'), pid = num('fPid');
+    const from = $('fFrom').value, to = $('fTo').value;
+    const minDisc = Number(document.querySelector('input[name=discount]:checked').value);
+
+    const list = products.filter(p => {
+      for (const f of FACETS) if (sel[f.key].size && !sel[f.key].has(String(f.get(p) ?? ''))) return false;
+      const price = finalPrice(p);
+      if (q && !`${p.productId} ${p.productName} ${p.description}`.toLowerCase().includes(q)) return false;
+      if (pid !== null && p.productId !== pid) return false;
+      if (minP !== null && price < minP) return false;
+      if (maxP !== null && price > maxP) return false;
+      if ((p.discount || 0) < minDisc) return false;
+      if ($('fStock').checked && (p.quantity || 0) <= 0) return false;
+      if (minQ !== null && (p.quantity || 0) < minQ) return false;
+      if (from && day(p) < from) return false;
+      if (to && day(p) > to) return false;
+      if ($('fPic').checked && !p.picture) return false;
+      return true;
+    });
+
+    const byName = (a, b) => a.productName.localeCompare(b.productName);
+    const sorts = {
+      asc: byName, desc: (a, b) => byName(b, a),
+      priceAsc: (a, b) => finalPrice(a) - finalPrice(b), priceDesc: (a, b) => finalPrice(b) - finalPrice(a),
+      discount: (a, b) => (b.discount || 0) - (a.discount || 0) || byName(a, b),
+      newest: (a, b) => day(b).localeCompare(day(a)), oldest: (a, b) => day(a).localeCompare(day(b)),
+      stock: (a, b) => (b.quantity || 0) - (a.quantity || 0)
+    };
+    const s = sorts[$('sortSelect').value];
+    return s ? list.sort(s) : list;
+  }
+
+  // ---------- Render ----------
+  function cardHtml(p) {
+    const d = p.discount || 0, qty = p.quantity || 0;
+    const [whole, frac] = inr(finalPrice(p)).split('.');
+    const stock = qty === 0 ? ['out', 'Currently unavailable'] : qty <= 5 ? ['low', `Only ${qty} left in stock`] : ['ok', `In Stock (${qty})`];
+    const id = encodeURIComponent(p.productId ?? '');
+    return `
+    <article class="card">
+      <div class="stage">
+        ${d > 0 ? `<span class="badge">-${d}%</span>` : ''}
+        <span class="pid">ID ${esc(p.productId)}</span>
+        <a href="${siteUrl}/Products/Home/Details/${id}" tabindex="-1" aria-hidden="true"><img src="${esc(p.picture || FALLBACK)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK"></a>
+      </div>
+      <div class="body">
+        <div class="chips">
+          ${p.shoeType ? `<span class="chip">${esc(p.shoeType)}</span>` : ''}
+          <span class="chip alt">${esc(p.gender || 'Unisex / not specified')}</span>
+        </div>
+        <h2><a href="${siteUrl}/Products/Home/Details/${id}">${esc(p.productName)}</a></h2>
+        <p class="desc">${esc(p.description)}</p>
+        <div>
+          <div class="price"><span class="sym">₹</span><span class="whole">${whole}</span><span class="frac">${frac}</span></div>
+          ${d > 0 ? `<div class="mrp">M.R.P.: <s>₹${inr(p.unitPrice)}</s> <span class="save">Save ₹${inr(p.unitPrice - finalPrice(p))}</span></div>` : ''}
+        </div>
+        <dl class="facts">
+          <dt>Made in</dt><dd>${esc(p.madeIn)}</dd>
+          <dt>Warranty</dt><dd>${esc(p.warrantyPeriod)}</dd>
+          <dt>Returns</dt><dd>${esc(p.returnPolicy)}</dd>
+          <dt>Manufactured</dt><dd>${esc(monthYear(p))}</dd>
+          <dt>Category</dt><dd>#${esc(p.categoryId)}</dd>
+        </dl>
+        <span class="stock ${stock[0]}">${stock[1]}</span>
+        <div class="actions">
+          <a class="btn cart" href="${siteUrl}/Carts/Home/AddToCart?productId=${id}" ${qty === 0 ? 'aria-disabled="true" tabindex="-1"' : ''}>Add to Cart</a>
+          <a class="btn ghost" href="${siteUrl}/Products/Home/Details/${id}">View details</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const list = visible();
+    const pages = Math.max(1, Math.ceil(list.length / pageSize));
+    currentPage = Math.min(currentPage, pages);
+    const start = (currentPage - 1) * pageSize;
+    const shown = list.slice(start, start + pageSize);
+    const n = activeFilters();
+
+    $('count').textContent = list.length ? `${start + 1}-${start + shown.length} of ${list.length} ${list.length === 1 ? 'result' : 'results'}` : '0 results';
+    $('subnavCount').textContent = products.length ? `${products.length} products` : '';
+    $('filterSummary').textContent = n ? `Filters (${n} active)` : 'Filters';
+
+    if (!shown.length) {
+      $('productList').innerHTML = `<div class="state"><h2>No results found</h2>
+        <p>No shoe matches every filter you chose. Remove a few filters or clear them all to see the full catalogue.</p>
+        <button class="btn cart" id="emptyReset" type="button">Clear all filters</button></div>`;
+      $('emptyReset').addEventListener('click', resetFilters);
+    } else {
+      $('productList').innerHTML = shown.map(cardHtml).join('');
+    }
+    pager(pages);
+  }
+
+  function pager(total) {
+    const nav = $('pagination'); nav.innerHTML = '';
+    if (total <= 1) return;
+    const btn = (label, page, o = {}) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      if (o.current) { b.setAttribute('aria-current', 'page'); b.disabled = true; }
+      else if (o.off) b.disabled = true;
+      else b.addEventListener('click', () => { currentPage = page; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      nav.appendChild(b);
+    };
+    btn('Previous', currentPage - 1, { off: currentPage === 1 });
+    let last = 0;
+    [...new Set([1, total, currentPage - 1, currentPage, currentPage + 1])].filter(n => n >= 1 && n <= total).sort((a, b) => a - b).forEach(n => {
+      if (n - last > 1) { const s = document.createElement('span'); s.textContent = '…'; nav.appendChild(s); }
+      btn(String(n), n, { current: n === currentPage }); last = n;
+    });
+    btn('Next', currentPage + 1, { off: currentPage === total });
+  }
+
+  // ---------- Events ----------
+  function onChange() { currentPage = 1; render(); }
+  function resetFilters() {
+    FACETS.forEach(f => sel[f.key].clear());
+    ['fMin', 'fMax', 'fQty', 'fFrom', 'fTo', 'fPid', 'searchInput'].forEach(id => { $(id).value = ''; });
+    $('fStock').checked = false; $('fPic').checked = false;
+    document.querySelector('input[name=discount][value="0"]').checked = true;
+    buildFacets(); onChange();
+  }
+  ['fMin', 'fMax', 'fQty', 'fPid', 'searchInput'].forEach(id => $(id).addEventListener('input', onChange));
+  ['fFrom', 'fTo', 'fStock', 'fPic', 'sortSelect'].forEach(id => $(id).addEventListener('change', onChange));
+  document.querySelectorAll('input[name=discount]').forEach(r => r.addEventListener('change', onChange));
+  $('searchForm').addEventListener('submit', e => { e.preventDefault(); onChange(); });
+  $('resetFilters').addEventListener('click', resetFilters);
+  $('fetchProducts').addEventListener('click', fetchProducts);
+  if (window.matchMedia('(max-width: 800px)').matches) $('filterBox').open = false;
+
+  fetchProducts();
+</script>
+</body>
+</html>

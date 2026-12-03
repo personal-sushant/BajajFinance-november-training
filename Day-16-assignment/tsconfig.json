@@ -1,0 +1,11 @@
+{
+
+   "compilerOptions":{
+    "outDir":"Src",
+    "sourceMap": true,
+    "noEmitOnError": true,
+    "target": "es2020",
+    "strictPropertyInitialization": false
+
+   }
+}
