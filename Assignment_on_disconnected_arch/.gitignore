@@ -1,0 +1,44 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# NuGet packages and generated metadata
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# Generated project files
+*.csproj.user
+*.DotSettings.user
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Local database files
+*.mdf
+*.ndf
+*.ldf
+
+# OS files
+.DS_Store
+Thumbs.db
