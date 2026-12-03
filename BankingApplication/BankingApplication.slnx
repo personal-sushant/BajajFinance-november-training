@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="BA.Entities/BA.Entities.csproj" />
+    <Project Path="BO.Dal/BO.Dal.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,39 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio user-specific files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results
+TestResults/
+*.trx
+
+# Coverage reports
+coverage/
+*.coverage
+*.coveragexml
+
+# NuGet packages and generated files
+*.nupkg
+*.snupkg
+packages/
+
+# ASP.NET Core development settings
+**/appsettings.Development.json
+
+# Entity Framework generated database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
