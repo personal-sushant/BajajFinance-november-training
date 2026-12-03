@@ -1,0 +1,1 @@
+{"version":3,"file":"company.js","sourceRoot":"","sources":["../company.ts"],"names":[],"mappings":"AAEA,MAAM,OAAO,OAAO;IAChB,YAAmB,IAAa,EAAS,WAAoB,EAAS,EAAW;oBAA9D,IAAI;2BAAkB,WAAW;kBAAkB,EAAE;IAAY,CAAC;IAErF,cAAc;QACV,OAAO,YAAY,IAAI,CAAC,IAAI,kBAAkB,IAAI,CAAC,WAAW,SAAS,IAAI,CAAC,EAAE,EAAE,CAAC;IACrF,CAAC;CACJ"}

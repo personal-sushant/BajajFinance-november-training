@@ -1,0 +1,1 @@
+{"version":3,"file":"album.js","sourceRoot":"","sources":["../album.ts"],"names":[],"mappings":"AAAA,MAAM,OAAO,KAAK;IACd,YAAmB,EAAW,EAAS,KAAc,EAAS,MAAe;kBAA1D,EAAE;qBAAkB,KAAK;sBAAkB,MAAM;IAAY,CAAC;IAEjF,YAAY;QACR,OAAO,aAAa,IAAI,CAAC,EAAE,YAAY,IAAI,CAAC,KAAK,cAAc,IAAI,CAAC,MAAM,EAAE,CAAC;IACjF,CAAC;CACJ"}

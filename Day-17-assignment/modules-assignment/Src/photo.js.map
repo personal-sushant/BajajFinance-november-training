@@ -1,0 +1,1 @@
+{"version":3,"file":"photo.js","sourceRoot":"","sources":["../photo.ts"],"names":[],"mappings":"AAAA,MAAM,OAAO,KAAK;IACd,YAAmB,OAAgB,EAAS,OAAgB,EAAS,GAAY;uBAA9D,OAAO;uBAAkB,OAAO;mBAAkB,GAAG;IAAY,CAAC;IAErF,YAAY;QACR,OAAO,aAAa,IAAI,CAAC,OAAO,eAAe,IAAI,CAAC,OAAO,UAAU,IAAI,CAAC,GAAG,EAAE,CAAC;IACpF,CAAC;CACJ"}
